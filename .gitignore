@@ -4,6 +4,5 @@ __pycache__/
 venv/
 .env
 
-# Generated CAPTCHA files
-CAPTCHA_1.png
-CAPTCHA_2.wav
+image_captcha/
+audio_captcha/
