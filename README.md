@@ -1,5 +1,4 @@
-
-# 🛡️ CAPTCHA Generator | تولیدکننده کپچا
+# 🛡️ CAPTCHA Generation | تولید کپچا
 
 ![Python](https://img.shields.io/badge/Python-3.8%2B-blue?logo=python&logoColor=white)
 ![Project](https://img.shields.io/badge/Project-CAPTCHA%20Generator-success)
@@ -12,35 +11,39 @@
 
 ---
 
-## 📌 About | درباره پروژه
+## 📌 About the Project | درباره پروژه
 
 **English**
 
-CAPTCHA Generator is a simple Python project that generates two types of CAPTCHAs: image-based and audio-based.
+CAPTCHA Generation is a Python project that creates image and audio CAPTCHAs using a single randomly generated verification code.
 
-It uses the `captcha` library to create CAPTCHA files and the `random` module to generate random verification codes.
+The image displays the generated code, while the audio version reads the exact same characters individually in English.
 
 **فارسی**
 
-این پروژه یک برنامه ساده با زبان پایتون است که دو نوع کپچای تصویری و صوتی تولید می‌کند.
+این پروژه با زبان پایتون برای تولید کپچاهای تصویری و صوتی طراحی شده است.
 
-در این پروژه از کتابخانه `captcha` برای ساخت فایل‌های کپچا و از ماژول `random` برای تولید کدهای تصادفی استفاده شده است.
+در این برنامه فقط یک کد تصادفی تولید می‌شود؛ همان کد در تصویر نمایش داده شده و در فایل صوتی نیز کاراکتر به کاراکتر به زبان انگلیسی خوانده می‌شود.
 
 ## ✨ Features | امکانات
 
 - 🖼️ Random image CAPTCHA generation
-- 🔊 Random audio CAPTCHA generation
-- 🔢 Random verification code generation
-- 🚫 Excluding similar-looking characters from image codes
-- 💾 Saving CAPTCHA files in PNG and WAV formats
+- 🔊 Audio CAPTCHA with individual character pronunciation
+- 🔄 One shared code for both image and audio
+- 🔢 Random English letters and digits
+- 🚫 Excluding similar-looking characters
+- 💾 Separate folders for generated files
+- 🎧 MP3 audio output
 
-**امکانات:**
+**امکانات به زبان فارسی:**
 
 - تولید کپچای تصویری تصادفی
-- تولید کپچای صوتی تصادفی
-- ساخت کدهای تأیید تصادفی
-- حذف کاراکترهای مشابه از کپچای تصویری
-- ذخیره فایل‌ها با فرمت PNG و WAV
+- تولید کپچای صوتی با خواندن تک‌تک کاراکترها
+- استفاده از یک کد مشترک برای تصویر و صوت
+- تولید حروف و اعداد انگلیسی تصادفی
+- حذف کاراکترهای مشابه
+- ذخیره خروجی‌ها در پوشه‌های جداگانه
+- تولید فایل صوتی با فرمت MP3
 
 ## 🛠️ Technologies | تکنولوژی‌ها
 
@@ -48,9 +51,11 @@ It uses the `captcha` library to create CAPTCHA files and the `random` module to
 |---|---|
 | Python | Main programming language |
 | Random | Random code generation |
-| captcha | Image and audio CAPTCHA generation |
+| CAPTCHA | Image CAPTCHA generation |
+| gTTS | Text-to-speech conversion |
+| Pathlib | File and folder management |
 
-## 📦 Installation | نصب
+## 📦 Installation | نصب و راه‌اندازی
 
 **1. Clone the repository**
 
@@ -58,7 +63,7 @@ It uses the `captcha` library to create CAPTCHA files and the `random` module to
 git clone https://github.com/abolfazlyousefi5/CAPTCHA-Generation.git
 ```
 
-**2. Enter the project directory**
+**2. Navigate to the project directory**
 
 ```bash
 cd CAPTCHA-Generation
@@ -78,18 +83,16 @@ Run the following command:
 python main.py
 ```
 
-The program generates two files:
+After execution, the program automatically generates an image CAPTCHA and its matching audio version.
 
-برنامه دو فایل زیر را تولید می‌کند:
+پس از اجرای برنامه، یک کپچای تصویری و نسخه صوتی دقیقاً مطابق با همان کد تولید می‌شود.
+
+## 🖼️ Generated Files | فایل‌های تولیدشده
 
 | File | Description |
 |---|---|
 | `CAPTCHA_1.png` | Image CAPTCHA |
-| `CAPTCHA_2.wav` | Audio CAPTCHA |
-
-The generated codes are displayed in the terminal for testing purposes.
-
-کدهای تولیدشده برای آزمایش در ترمینال نمایش داده می‌شوند.
+| `CAPTCHA_2.mp3` | Audio CAPTCHA |
 
 ## 📂 Project Structure | ساختار پروژه
 
@@ -99,36 +102,52 @@ CAPTCHA-Generation/
 ├── main.py
 ├── requirements.txt
 ├── README.md
-└── .gitignore
+├── .gitignore
+│
+├── image_captcha/
+│   └── CAPTCHA_1.png
+│
+└── audio_captcha/
+    └── CAPTCHA_2.mp3
 ```
 
-The CAPTCHA image and audio files are generated automatically after running the program.
+The output folders and files are generated automatically when the program runs.
 
-فایل‌های تصویری و صوتی کپچا پس از اجرای برنامه به‌صورت خودکار ساخته می‌شوند.
+پوشه‌ها و فایل‌های خروجی هنگام اجرای برنامه به‌صورت خودکار ساخته می‌شوند.
 
 ## 🎯 Learning Goals | اهداف آموزشی
 
 This project was created to practice:
 
 - Python modules and imports
-- Using external libraries
+- External library installation and usage
 - Random character generation
-- Working with image and audio files
-- Saving generated files
+- Image and audio processing
+- Text-to-speech conversion
+- File and folder management using pathlib
 
 **اهداف آموزشی:**
 
 - آشنایی با ماژول‌ها و دستور import
-- کار با کتابخانه‌های خارجی
+- نصب و استفاده از کتابخانه‌های خارجی
 - تولید کاراکترهای تصادفی
-- کار با فایل‌های تصویری و صوتی
-- ذخیره‌سازی فایل‌ها
+- پردازش فایل‌های تصویری و صوتی
+- تبدیل متن به گفتار
+- مدیریت فایل‌ها و پوشه‌ها با pathlib
 
-## ⚠️ Security Note | نکته امنیتی
+## ⚠️ Requirements & Security | پیش‌نیازها و امنیت
 
-This project is intended for educational purposes. Python's standard `random` module is not cryptographically secure. This basic implementation should not be used as the sole security mechanism in production applications.
+- Python 3.8 or newer.
+- An active internet connection is required for gTTS audio generation.
+- The standard Python `random` module is not cryptographically secure.
+- This project is intended for educational purposes and should not be used as a standalone production security solution.
 
-این پروژه با اهداف آموزشی ساخته شده است. ماژول `random` برای کاربردهای امنیتی رمزنگاری‌شده مناسب نیست و این پیاده‌سازی ساده نباید تنها لایه امنیتی یک برنامه واقعی باشد.
+**پیش‌نیازها و نکات امنیتی:**
+
+- پایتون نسخه 3.8 یا بالاتر.
+- برای تولید صدای gTTS اتصال اینترنت لازم است.
+- ماژول استاندارد `random` امنیت رمزنگاری‌شده ندارد.
+- این پروژه با اهداف آموزشی ساخته شده و به‌تنهایی برای تأمین امنیت یک سامانه واقعی مناسب نیست.
 
 ---
 
