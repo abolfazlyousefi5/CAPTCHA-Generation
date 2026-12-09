@@ -1,53 +1,73 @@
 
 import random
+from pathlib import Path
 
 from captcha.image import ImageCaptcha
-from captcha.audio import AudioCaptcha
+from gtts import gTTS
 
 
-# حروف و اعداد کپچای تصویری؛ کاراکترهای مشابه حذف شده‌اند
-# Characters and digits for image CAPTCHA; similar-looking characters are removed
-image_characters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+# تعیین مسیر اصلی پروژه
+# Define the main project directory
+base_folder = Path(__file__).parent
 
 
-# تولید یک کد تصادفی ۸ کاراکتری برای کپچای تصویری
-# Generate a random 8-character code for the image CAPTCHA
-image_text = "".join(random.choices(image_characters, k=8))
+# ساخت پوشه‌های جداگانه برای خروجی‌ها
+# Create separate folders for generated files
+image_folder = base_folder / "image_captcha"
+audio_folder = base_folder / "audio_captcha"
+
+image_folder.mkdir(exist_ok=True)
+audio_folder.mkdir(exist_ok=True)
 
 
-# ایجاد کپچای تصویری با ابعاد مشخص
-# Create an image CAPTCHA with specified dimensions
+# حروف و اعداد انگلیسی برای تولید کپچا
+# English letters and digits for CAPTCHA generation
+characters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+
+
+# تولید یک کد تصادفی ۸ کاراکتری
+# Generate a random 8-character CAPTCHA code
+captcha_text = "".join(random.choices(characters, k=8))
+
+
+# ایجاد کپچای تصویری
+# Create an image CAPTCHA
 image = ImageCaptcha(width=500, height=100)
 
 
-# ذخیره تصویر کپچا در فایل PNG
-# Save the CAPTCHA image as a PNG file
-image.write(image_text, "CAPTCHA_1.png")
+# ذخیره تصویر کپچا در پوشه مخصوص
+# Save the CAPTCHA image in its dedicated folder
+image_path = image_folder / "CAPTCHA_1.png"
+image.write(captcha_text, str(image_path))
 
 
-# تولید یک کد تصادفی سه‌رقمی برای کپچای صوتی
-# Generate a random three-digit code for the audio CAPTCHA
-audio_text = "".join(random.choices("0123456789", k=3))
+# جداسازی کاراکترها برای خواندن تک‌تک آن‌ها
+# Separate characters for individual pronunciation
+spoken_text = ". ".join(captcha_text)
 
 
-# ایجاد کپچای صوتی
-# Create an audio CAPTCHA
-audio = AudioCaptcha()
+# تولید صدای انگلیسی با سرعت آهسته‌تر
+# Generate English audio at a slower speed
+audio = gTTS(
+    text=spoken_text,
+    lang="en",
+    slow=True
+)
 
 
-# ذخیره کپچای صوتی در فایل WAV
-# Save the audio CAPTCHA as a WAV file
-audio.write(audio_text, "CAPTCHA_2.wav")
+# ذخیره فایل صوتی در پوشه مخصوص
+# Save the audio file in its dedicated folder
+audio_path = audio_folder / "CAPTCHA_2.mp3"
+audio.save(str(audio_path))
 
 
-# نمایش کدهای تولیدشده در ترمینال برای آزمایش
-# Display the generated codes in the terminal for testing
-print("کد کپچای تصویری:", image_text)
-print("Image CAPTCHA code:", image_text)
+# نمایش کد تولیدشده برای آزمایش
+# Display the generated code for testing
+print("کد کپچا:", captcha_text)
+print("CAPTCHA code:", captcha_text)
 
-print("کد کپچای صوتی:", audio_text)
-print("Audio CAPTCHA code:", audio_text)
+print("\nفایل‌ها با موفقیت ساخته شدند!")
+print("CAPTCHA files generated successfully!")
 
-print("فایل‌ها با موفقیت ساخته شدند!")
-print("Files were successfully generated!")
-print("Generated files: CAPTCHA_1.png and CAPTCHA_2.wav")
+print("Image:", image_path)
+print("Audio:", audio_path)
