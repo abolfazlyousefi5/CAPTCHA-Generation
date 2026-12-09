@@ -1,69 +1,73 @@
+
 # 🛡️ CAPTCHA Generator | تولیدکننده کپچا
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Python-3.8%2B-blue?logo=python&logoColor=white](https://img.shields.io/badge/Python-3.8%2B-blue?logo=python\&logoColor=white)" alt="Python">   \<img src="[https://img.shields.io/badge/Project-CAPTCHA%20Generator-success](https://img.shields.io/badge/Project-CAPTCHA%20Generator-success)" alt="Project">   \<img src="[https://img.shields.io/badge/Language-English%20%7C%20Persian-orange](https://img.shields.io/badge/Language-English%20%7C%20Persian-orange)" alt="Languages">   \<img src="[https://img.shields.io/badge/Status-Completed-brightgreen](https://img.shields.io/badge/Status-Completed-brightgreen)" alt="Status"> \</p>
+![Python](https://img.shields.io/badge/Python-3.8%2B-blue?logo=python&logoColor=white)
+![Project](https://img.shields.io/badge/Project-CAPTCHA%20Generator-success)
+![Languages](https://img.shields.io/badge/Language-English%20%7C%20Persian-orange)
+![Status](https://img.shields.io/badge/Status-Completed-brightgreen)
 
-\<p align="center">   A simple Python project for generating random image and audio CAPTCHAs.   \<br>   پروژه‌ای ساده با پایتون برای تولید کپچاهای تصادفی تصویری و صوتی. \</p>
+**A Python project for generating random image and audio CAPTCHAs.**
+
+پروژه‌ای با پایتون برای تولید کپچاهای تصادفی تصویری و صوتی.
 
 ---
 
-## 📌 About the Project | درباره پروژه
+## 📌 About | درباره پروژه
 
 **English**
 
-CAPTCHA Generator is a Python project that creates two types of random CAPTCHAs: image-based and audio-based.
+CAPTCHA Generator is a simple Python project that generates two types of CAPTCHAs: image-based and audio-based.
 
-The project uses the `captcha` library to generate CAPTCHA files and the `random` module to create random verification codes.
+It uses the `captcha` library to create CAPTCHA files and the `random` module to generate random verification codes.
 
 **فارسی**
 
-این پروژه یک تولیدکننده کپچا با زبان پایتون است که دو نوع کپچای تصادفی تصویری و صوتی ایجاد می‌کند.
+این پروژه یک برنامه ساده با زبان پایتون است که دو نوع کپچای تصویری و صوتی تولید می‌کند.
 
 در این پروژه از کتابخانه `captcha` برای ساخت فایل‌های کپچا و از ماژول `random` برای تولید کدهای تصادفی استفاده شده است.
 
 ## ✨ Features | امکانات
 
-- 🖼️ Generate random image CAPTCHAs.
-- 🔊 Generate random audio CAPTCHAs.
-- 🔢 Create random verification codes.
-- 🚫 Remove confusing characters from image CAPTCHAs.
-- 💾 Save generated files in PNG and WAV formats.
-- 🐍 Written entirely in Python.
+- 🖼️ Random image CAPTCHA generation
+- 🔊 Random audio CAPTCHA generation
+- 🔢 Random verification code generation
+- 🚫 Excluding similar-looking characters from image codes
+- 💾 Saving CAPTCHA files in PNG and WAV formats
 
-**امکانات به زبان فارسی:**
+**امکانات:**
 
-- تولید کپچای تصویری تصادفی.
-- تولید کپچای صوتی تصادفی.
-- ساخت کدهای تأیید تصادفی.
-- حذف حروف و اعداد مشابه از کپچای تصویری.
-- ذخیره خروجی در فرمت‌های PNG و WAV.
-- پیاده‌سازی کامل با زبان پایتون.
+- تولید کپچای تصویری تصادفی
+- تولید کپچای صوتی تصادفی
+- ساخت کدهای تأیید تصادفی
+- حذف کاراکترهای مشابه از کپچای تصویری
+- ذخیره فایل‌ها با فرمت PNG و WAV
 
 ## 🛠️ Technologies | تکنولوژی‌ها
 
-| Technology | Description                        |
-| ---------- | ---------------------------------- |
-| Python     | Main programming language          |
-| Random     | Random code generation             |
-| CAPTCHA    | Image and audio CAPTCHA generation |
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| Random | Random code generation |
+| captcha | Image and audio CAPTCHA generation |
 
-## 📦 Installation | نصب و راه‌اندازی
+## 📦 Installation | نصب
 
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/abolfazlyousefi5/captcha-generator.git
+git clone https://github.com/abolfazlyousefi5/CAPTCHA-Generation.git
 ```
 
-**2. Navigate to the project directory**
+**2. Enter the project directory**
 
 ```bash
-cd captcha-generator
+cd CAPTCHA-Generation
 ```
 
-**3. Install the required library**
+**3. Install dependencies**
 
 ```bash
-pip install captcha
+pip install -r requirements.txt
 ```
 
 ## ▶️ Usage | نحوه اجرا
@@ -74,64 +78,57 @@ Run the following command:
 python main.py
 ```
 
-After execution, two files will be generated automatically:
+The program generates two files:
 
-پس از اجرای برنامه، دو فایل زیر به‌صورت خودکار ساخته می‌شوند:
+برنامه دو فایل زیر را تولید می‌کند:
 
-| File            | Description   |
-| --------------- | ------------- |
+| File | Description |
+|---|---|
 | `CAPTCHA_1.png` | Image CAPTCHA |
 | `CAPTCHA_2.wav` | Audio CAPTCHA |
 
-## 🖼️ Sample Output | نمونه خروجی
-
-**Image CAPTCHA**
-
-`CAPTCHA_1.png`
-
-**Audio CAPTCHA**
-
-`CAPTCHA_2.wav`
-
-The generated CAPTCHA codes are also displayed in the terminal for testing purposes.
+The generated codes are displayed in the terminal for testing purposes.
 
 کدهای تولیدشده برای آزمایش در ترمینال نمایش داده می‌شوند.
 
 ## 📂 Project Structure | ساختار پروژه
 
 ```text
-captcha-generator/
+CAPTCHA-Generation/
 │
 ├── main.py
-├── CAPTCHA_1.png
-├── CAPTCHA_2.wav
+├── requirements.txt
 ├── README.md
 └── .gitignore
 ```
+
+The CAPTCHA image and audio files are generated automatically after running the program.
+
+فایل‌های تصویری و صوتی کپچا پس از اجرای برنامه به‌صورت خودکار ساخته می‌شوند.
 
 ## 🎯 Learning Goals | اهداف آموزشی
 
 This project was created to practice:
 
-- Python modules and imports.
-- Using external libraries.
-- Random number and character generation.
-- Working with image and audio files.
-- Saving generated files.
+- Python modules and imports
+- Using external libraries
+- Random character generation
+- Working with image and audio files
+- Saving generated files
 
-**اهداف آموزشی این پروژه:**
+**اهداف آموزشی:**
 
-- آشنایی با ماژول‌ها و دستور import در پایتون.
-- کار با کتابخانه‌های خارجی.
-- تولید کاراکترها و اعداد تصادفی.
-- کار با فایل‌های تصویری و صوتی.
-- ذخیره‌سازی فایل‌های تولیدشده.
+- آشنایی با ماژول‌ها و دستور import
+- کار با کتابخانه‌های خارجی
+- تولید کاراکترهای تصادفی
+- کار با فایل‌های تصویری و صوتی
+- ذخیره‌سازی فایل‌ها
 
 ## ⚠️ Security Note | نکته امنیتی
 
-This project is intended for educational purposes. The standard `random` module is not cryptographically secure, and this basic CAPTCHA implementation should not be used as the sole security mechanism in production applications.
+This project is intended for educational purposes. Python's standard `random` module is not cryptographically secure. This basic implementation should not be used as the sole security mechanism in production applications.
 
-این پروژه با اهداف آموزشی ساخته شده است. ماژول استاندارد `random` امنیت رمزنگاری‌شده ندارد و این پیاده‌سازی ساده نباید به‌عنوان تنها لایه امنیتی در پروژه‌های واقعی استفاده شود.
+این پروژه با اهداف آموزشی ساخته شده است. ماژول `random` برای کاربردهای امنیتی رمزنگاری‌شده مناسب نیست و این پیاده‌سازی ساده نباید تنها لایه امنیتی یک برنامه واقعی باشد.
 
 ---
 
@@ -141,13 +138,11 @@ This project is intended for educational purposes. The standard `random` module 
 
 Python Developer | Backend Development Enthusiast
 
-- 🌐 Website: [abolfazl-yousefi.is-a.dev](https://abolfazl-yousefi.is-a.dev)
-- 🐙 GitHub: [@abolfazlyousefi5](https://github.com/abolfazlyousefi5)
+- 🌐 Website: https://abolfazl-yousefi.is-a.dev
+- 🐙 GitHub: https://github.com/abolfazlyousefi5
 
 ---
 
-\<p align="center">
-&#x20; \<b>Made with ❤️ and Python by Abolfazl Yousefi\</b>
-&#x20; \<br>
-&#x20; ساخته‌شده با ❤️ و پایتون
-\</p>
+**Made with ❤️ and Python by Abolfazl Yousefi**
+
+ساخته‌شده با ❤️ و پایتون
